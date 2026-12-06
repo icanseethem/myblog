@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Blog của Phạm Lê Duy, sinh viên UET.">
+<title>Blog của Duy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,900,100&display=swap">
+<style>
+:root{--bg:#142247;--fg:#fff;--muted:#e3edff;--card:#1e3265;--accent:#fff;--line:#3d5493;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+.wrap{max-width:680px;margin:auto;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+a{color:var(--accent)}.soc{display:flex;gap:2px;margin-right:auto}.soc a{display:grid;place-items:center;width:28px;height:28px;color:#fff;font-size:18px}
+h1{line-height:1.2;color:var(--accent)}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
+article h2{margin:0;font-size:1.15rem}small{color:var(--muted)}
+.wrap{padding-bottom:110px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 6px 20px #0006;white-space:nowrap}
+.bar a{color:#0f3d8c;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.bar a{position:relative;transition:color .35s}
+.bar a[aria-current]{color:#fff}
+#pill{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0f3d8c}
+#pill.go{transition:transform .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){#pill.go{transition:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid div{aspect-ratio:1;display:grid;place-items:center;background:var(--card);border:1px dashed var(--line);border-radius:8px;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover}
+nav{align-items:center}
+nav>b{font-family:"Cooper Black","Fraunces",Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100;font-size:1.3em;letter-spacing:.2px}
+#sb{background:none;border:0;color:#fff;padding:6px;cursor:pointer;display:flex}
+[hidden]{display:none!important}
+#sw{display:flex;align-items:center;margin-top:12px;padding:0 8px;background:#fff;border-radius:999px}
+#q:focus{outline:none}#sw:focus-within{box-shadow:0 0 0 3px #8db8ff}
+#back{display:flex;background:none;border:0;padding:8px;color:#0f3d8c;cursor:pointer}
+#q{flex:1;min-width:0;padding:10px 6px;font:inherit;border:0;background:none;color:#101b30}
+h2{font-size:1.1rem}
+.book{position:relative;width:min(100%,600px);margin:auto;aspect-ratio:3/2;perspective:1600px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sheet{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;padding:14px;overflow:hidden;background:#f7f0df;color:#4a3f2a;text-align:center;box-shadow:inset 14px 0 20px -14px #0007,0 6px 18px #0006}
+.sheet img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.book{transition:transform 1.1s ease-in-out}
+.hard{position:absolute;inset:0;display:grid;place-items:center;background:#4a649a;color:#fff;box-shadow:inset 0 0 0 3px #2f4676,inset 0 0 0 11px #4a649a,inset 0 0 0 12px #c9d6f2}
+.hard b{font:700 clamp(28px,9vw,52px)/1 Georgia,serif;letter-spacing:.06em}
+.half:empty{pointer-events:none}
+.half{position:absolute;top:0;bottom:0;width:50%}.half.l{left:0}.half.r{left:50%}
+.half.l .sheet{box-shadow:inset -14px 0 20px -14px #0007,0 6px 18px #0006}
+.half .sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,#0000 85%);opacity:var(--cast,0);pointer-events:none}
+.half.l .sheet::after{transform:scaleX(-1)}
+.strip{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.cut{position:absolute;top:0;bottom:0;left:0;right:-1px;overflow:hidden;backface-visibility:hidden;background:#f7f0df}
+.cut .in{position:absolute;top:0;height:100%}
+.cut .sheet{box-shadow:none}
+.cut i{position:absolute;inset:0;background:#3a2a10;opacity:0}
+.cut.rear{transform:rotateY(180deg);background:#e9dfc8}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
+.ctl button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 16px;background:#fff;color:#0f3d8c;cursor:pointer}
+.ctl button:disabled{opacity:.45}
+.deep{display:grid;gap:18px}
+.tilt{perspective:800px;touch-action:pan-y}
+.tilt>div{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,#2a6bd1,#0a2a63);box-shadow:0 18px 30px #0007;transition:transform .15s ease-out}
+.tilt img,.tilt video{width:100%;height:100%;object-fit:cover}
+#smile,#sb{background:none;border:0;color:#fff;padding:6px;cursor:pointer;display:flex}
+#smile{align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;border:1.5px solid #fff;border-radius:999px;padding:5px 12px;transition:background .2s}
+#smile:hover,#smile:focus-visible{background:#ffffff26}
+@media(max-width:520px){#smile{gap:5px;font-size:12px;padding:4px 9px}}
+dialog{box-sizing:border-box;width:min(360px,calc(100% - 32px));border:0;border-radius:16px;padding:24px;background:#fff;color:#101b30;box-shadow:0 20px 50px #0008}
+dialog::backdrop{background:#04102aaa}
+#mf{display:flex;flex-direction:column;gap:8px}
+#mf h2{margin:0 0 6px;text-align:center;color:#0f3d8c}
+#mf input,#mf textarea{font:inherit;padding:10px 12px;border:1px solid #b9c8e6;border-radius:8px;background:#fff;color:#101b30;resize:vertical}
+#x{align-self:flex-end;margin:-14px -12px -18px 0;border:0;background:none;font-size:26px;color:#4c5d7a;cursor:pointer}
+.send{margin-top:8px;font:inherit;font-weight:600;padding:11px;border:0;border-radius:8px;background:#0f3d8c;color:#fff;cursor:pointer;transition:background .35s,transform .2s;overflow:hidden}
+.send span{display:inline-block}
+.send.ok{animation:pop .45s ease}
+.send.ok span{animation:rise .4s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.send.ok,.send.ok span{animation:none}}
+#st{margin:0;font-size:14px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+.adm section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.adm section h2{margin:0}
+.adm form{display:flex;flex-direction:column;gap:8px}
+.adm label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.adm input,.adm textarea{font:inherit;padding:10px 12px;border:1px solid #b9c8e6;border-radius:8px;background:#fff;color:#101b30;box-sizing:border-box;max-width:100%}
+.adm input[type=color]{padding:2px;height:40px;width:100%}
+.adm input[type=range],.adm input[type=radio]{padding:0;width:auto}
+.adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adm .row label{flex-direction:row;align-items:center;gap:6px}
+.adm button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 14px;background:#fff;color:#0f3d8c;cursor:pointer}
+.adm .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.adm .tabs .on{background:#0a2a63;color:#fff;box-shadow:0 0 0 2px #fff}
+.adm .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.adm .thumbs figure{position:relative;margin:0;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#0003}
+.adm .thumbs img,.adm .thumbs video{width:100%;height:100%;object-fit:cover}
+.adm .thumbs button{position:absolute;top:4px;right:4px;padding:1px 9px;border-radius:999px;font-size:16px}
+.adm article{margin:0}
+.news{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:center;margin-bottom:14px;padding:10px;background:#fbf9f4;color:#16181d;border-radius:8px;text-decoration:none;box-shadow:0 4px 14px #0004}
+.news:focus-visible{outline:3px solid #8db8ff;outline-offset:3px}
+.news img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px}
+.story img{display:block;width:100%;height:auto}
+.news .txt{display:block;min-width:0}
+.news .kick{display:block;color:#b3261e;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.news .head{display:block;margin-top:4px;font:700 clamp(15px,4.2vw,20px)/1.35 "Noto Serif",Georgia,serif}
+.story h1{font-family:"Noto Serif",Georgia,serif;text-wrap:balance}.story img{border-radius:6px}
+.story .wait{margin:18px 0;padding:28px 16px;border:1px dashed var(--line);border-radius:8px;text-align:center;font-size:1.1rem}
+.ptitle{display:flex;align-items:center;gap:12px}.ptitle h1{min-width:0}
+.goback{flex:none;display:grid;place-items:center;width:38px;height:38px;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;color:var(--fg)}
+.goback:hover{background:#ffffff26}.goback:focus-visible{outline:3px solid #8db8ff;outline-offset:2px}
+nav{position:relative;padding-right:44px}
+nav #sb{position:absolute;top:0;right:0;margin:0}
+.pic{margin:18px 0;text-align:center}
+.pic img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.story .pic img{width:auto}
+.pic figcaption{margin-top:6px;font-size:14px;font-style:italic;color:var(--muted)}
+.vid a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.story .src{margin-top:20px;font-size:14px}
+.pic .miss{display:block;padding:18px;border:1px dashed var(--line);border-radius:8px;font-size:14px}
+.story .pic img{width:auto;max-width:min(100%,520px);max-height:340px;object-fit:contain;border-radius:4px}
+.story .pic figcaption{max-width:520px;margin-inline:auto;font-size:13px;line-height:1.45}
+.bgm{position:relative;flex:none;width:40px;height:40px;margin-left:auto;z-index:30}
+.bgmi{position:absolute;top:0;right:0;width:40px;height:40px}
+.bgm.fix .bgmi{position:fixed;top:12px;right:max(16px,calc(50% - 340px))}
+#bgmNote{position:absolute;top:0;right:0;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1.5px solid #fff;border-radius:50%;background:#142247;color:#fff;cursor:pointer;box-shadow:0 4px 12px #0005;transition:background .2s}
+#bgmNote:hover,#bgmNote:focus-visible{background:#2a3f78}
+#bgmNote.on svg{animation:bgmbob 1.6s ease-in-out infinite}
+@keyframes bgmbob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#bgmNote.on svg{animation:none}}
+#bgmPop{position:absolute;top:48px;right:0;box-sizing:border-box;width:min(250px,calc(100vw - 32px));padding:14px 16px;border-radius:14px;background:#fff;color:#101b30;box-shadow:0 12px 32px #0008}
+#bgmPop .nm{margin:0 0 10px;font-weight:700;font-size:15px;line-height:1.3;color:#0f3d8c}
+#bgmPop .ctl2{display:flex;align-items:center;gap:8px;margin:0}
+#bgmPop button{display:grid;place-items:center;width:38px;height:38px;flex:none;padding:0;border:0;border-radius:50%;background:#0f3d8c;color:#fff;cursor:pointer}
+#bgmPop button#bgmVol{background:#e6edfb;color:#0f3d8c}
+#bgmPop button:focus-visible,#bgmRange:focus-visible{outline:3px solid #8db8ff;outline-offset:2px}
+#bgmRange{flex:1;min-width:0;margin:0;accent-color:#0f3d8c;cursor:pointer}
+.story .pic video{display:block;width:auto;height:auto;max-width:100%;max-height:640px;margin:0 auto;border-radius:6px;background:#000}
+.story .recap{margin:22px 0}.story .recap a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&display=swap">
+</head>
+<body>
+<div class="wrap">
+<nav><b>Blog của Duy</b><span class="soc"><a id="instagram" href="https://www.instagram.com/_duyphm/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a id="facebook" href="https://www.facebook.com/phmduy29" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a><a id="tiktok" href="https://www.tiktok.com/@gottobemore10" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></span><button id="smile" aria-label="Gửi lời nhắn"><span>Gửi đôi lời tới mình</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.5 4 2.5 4-2.500 4-2.5M9 9h.01M15 9h.01"/></svg></button><button id="sb" aria-label="Tìm kiếm" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></button></nav>
+<div id="sw" hidden><button id="back" aria-label="Thoát tìm kiếm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><input id="q" type="search" placeholder="Nhập từ khóa..." aria-label="Từ khóa"></div>
+<main id="v" style="overflow-x:clip"></main>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><form id="mf"><button type="button" id="x" aria-label="Đóng">×</button><h2 id="dt">Gửi lời nhắn</h2>
+<label for="nm">Tên</label><input id="nm" name="ten" required maxlength="60">
+<label for="ms">Lời nhắn</label><textarea id="ms" name="loinhan" rows="3" required maxlength="500"></textarea>
+<div class="hp" aria-hidden="true"><input name="web" tabindex="-1" autocomplete="off"></div><button class="send"><span>Gửi</span></button><p id="st" role="status"></p></form></dialog>
+<div class="bar"><span id="pill" aria-hidden="true"></span><a href="#home">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#album">Album</a></div>
+<audio id="bgm" preload="none" loop src="media/nhac-mot-thoi.mp3"></audio>
+<script>const VIDS={"1": {"src": "media/video-1.mp4", "poster": "media/poster-1.jpg"}, "2": {"src": "media/video-2.mp4", "poster": "media/poster-2.jpg"}, "3": {"src": "media/video-3.mp4", "poster": "media/poster-3.jpg"}, "4": {"src": "media/video-4.mp4", "poster": "media/poster-4.jpg"}};const IMGS={"1": "media/anh-minh-chau.jpg", "2": "media/anh-can-phong.jpg"};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script>
+// Dán link trang cá nhân vào giữa hai dấu ngoặc kép
+const SOCIAL={instagram:"https://www.instagram.com/_duyphm/",facebook:"https://www.facebook.com/phmduy29",tiktok:"https://www.tiktok.com/@gottobemore10"};
+for(const [k,u] of Object.entries(SOCIAL))if(u)document.getElementById(k).href=u;
+// Thêm bài: {id:"bai-1",t:"Tiêu đề",tag:"Chủ đề",x:["Đoạn 1","Đoạn 2"]}, cách nhau bằng dấu phẩy
+let posts=[];
+// Ảnh album giấy và ảnh/video số: điền tên file, ví dụ ["anh1.jpg","clip.mp4"]
+let paper=[];
+let digital=[];
+const v=document.getElementById("v");
+// Bài nổi bật trên trang chủ
+const FEAT={id:"hola",t:"Kỷ niệm 42 ngày quân sự tại Hola",img:"media/thumbnail-hola.jpg"};
+const FEAT_BODY=["Lúc đầu, nghe tin phải đi học quân sự ngay sau khi nhập học thực sự đã làm cho mình khá hụt hẫng. Nhất là việc bị thu điện thoại:)), đối với một đứa suốt 3 tháng hè qua chỉ cắm mặt vào điện thoại 7-8 tiếng/ngày thì mình có cảm giác sẽ rất khó chịu nếu như mỗi ngày chỉ được dùng 2 tiếng đồng hồ ngắn ngủi. Thế rồi ngày 3/9/2026 cũng đến, mình và bố đến UET để làm thủ tục nhập học và chuẩn bị lên xe di chuyển tới Hola để bắt đầu kỳ quân sự luôn trong ngày hôm ấy.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWvI-LZMPLs3PDwlkEuTcijxt_jbRroWkFpwyqx4D5PmfuHqx41pCNmy9ejmrxGQsJ2h5gMfky92mTlll1iEgZbm3mTinVM_e4pNfyHk9n5mxLVJl9Axv0J1qzUsH4pRimJZh2yHBmuJfvZyhDphXlCcJkQGKwpqq98ZjCpochG2uKoKoyXzNfstqKrYol/s1600/image.jpeg | Động Wibu UET=)).", "Trên chuyến xe di chuyển từ UET đến Trung tâm Giáo dục Quốc phòng & An ninh Hola, mình vẫn đang giữ chức vụ Phụ trách đại đội do thầy Đại đội trưởng phân công trước đó 4,5 ngày, lúc đó sau khi đếm xong quân số có mặt trên xe, mình cảm thấy khá là ngầu:)), vì cảm giác như mọi người đều đang nhìn mình, cũng vì cái chức vụ \"tạm thời\" giúp mình được các bạn biết đến từ đầu. Xuống dưới xe thì mình di chuyển lên trên phòng ký túc luôn. Lên rồi mới biết là mình là đứa cuối cùng lên nên phải chọn giường trên mặc dù mình thích giường dưới hơn nhưng mình cũng không để ý nhiều cho lắm bởi vì nằm trên cũng được riêng tư. Sau đó thì cả đại đội xếp hàng di chuyển xuống nhà ăn để ăn trưa.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOBRzh3lIaaoCaPQNgPq1HAblYH5zK400msb6QTpysJuyBpIBTSeIPq1CVmjftqu57EPjXafiElOu2vgGl4D7POgTQEtsuHyfE7ZvKw0rmQ2KtT77lnlKdIHtJPxRR9cHevl60_P1foIzv81Y-UHbsXQwGemlyfystCgMYkljfBaQCxbncmAnurKP7kVwF/s1600/IMG_20260903_121234.jpg | Bữa ăn đầu tiên ở Hola.", "Ăn trưa xong cũng đã khá muộn, mình nhớ là tầm hơn 12h trưa rồi. Gọi điện cho bố mẹ một lúc rồi bọn mình ngồi nghỉ tại giường một chút để chiều phải ra tập hợp.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8Q6-XdNB3sHDmB2MPDFPaBGgXQX4BrlQDb3pgluEOhlu9kYdQZ2fTAuv1SOzPNR0lCyV49ZNNfk9wH-DcRPbEuFMTg4m1NI08ysgaG1Ub8HjmYpJMkM4ySxKGahMH5uoZFhDjW2il7c7KupT3AwoeyEbBAVVVfhzHXGVFGEyiGhZVi0tLiC0WHORIqIUD/s1600/IMG_20260903_125731.jpg | Anh em phòng bên cạnh tranh thủ sang làm quen nhanh phết:))", "Chiều hôm ấy, cả đại đội xuống để nghe thầy phổ biến một số điều cần lưu ý trong 42 ngày quân sự tới, đồng thời phát quân phục. ghế, và sách giáo trình cho các bạn. Mình và Hưng ( bạn phụ trách đại đội thứ 2 ) được phân công nhiệm vụ phát quần áo cho các bạn, nhưng xui thay, mình lại bị thiếu mất 2 chiếc áo quân phục. Nhưng bạn Hoàng ở giường bên cạnh đã tốt bụng cho mình mượn áo tận hơn 1 tuần trước khi mình được phát áo mới.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglnM8mSMNAZRvKoU63rbKRyLEqZ25z18WyX1AqyX7pjl2QLeC2gKnOTHtxBlcKmqYuG5NFB3uvstmB75aSwlExZ5hvy8tfti-YEBKKysbwYEsFXxeqVgp8nEbjTa88MfXKMShH33OduZyspS1OIESun0j5jlbun020s7slVW3vRQj8m2R4TiwMi3s_uAQI/s1600/IMG_20260903_135020.jpg | Hình ảnh cả đại đội đang ngồi chờ thầy Đại đội trưởng ra .", "Mình được thầy phân công nhiệm vụ cuối cùng trước khi \"từ chức\", đó là thu tiền đầu khóa của toàn bộ các bạn trong đại đội. Đó có lẽ là nhiệm vụ khiến mình sợ nhất từ trước tới giờ, số tiền đầu khóa của 136 bạn trong đại đội 1 là hơn nửa tỷ, một con số quá lớn mà mình phải cầm và đếm thật kỹ để tối có thể nộp cho cô phụ trách thu tiền. Nhưng do sự giúp đỡ của các bạn trung đội trưởng nên bọn mình đã có thể đếm đúng số tiền và nộp cho cô mà không thiếu một đồng nào. Lúc mình quay về phòng cũng đã 10 rưỡi và mọi người đã tắt điện. Do có nhiệm vụ nên tối hôm đó mình đã được đặc quyền cầm điện thoại cả đêm mà không bị thu như bao bạn khác. Tất nhiên do môi trường mới nên bọn mình chưa thể ngủ ngay được, đã thế do cũng chưa thân nên cả phòng không ngủ cũng không nói chuyện với nhau gì nhiều. Mình cũng trằn trọc ngồi ở giường nghĩ ngợi một lúc, nghĩ về một cuộc sống mới, một hành trình mới đã bắt đầu, trong đầu cũng có một chút nhớ nhà. Thế rồi mình ngủ lúc nào không biết. Đang ngủ thì giữa đêm có tiếng lạch cạch, tiếng xả nước,...mình thức dậy khi nghe Hưởng hỏi \"mấy giờ rồi Duy\", và lúc đó thực sự là 2h sáng tròn:)), đó đã trở thành một kỷ niệm thú vị đầu tiên của bọn mình trong hành trình 42 ngày.", "Thế rồi, ngày đầu tiên đã qua, mọi người thức dậy, ăn sáng, xếp nội vụ, à không, tất nhiên bọn mình không gỡ ra rồi, thà lạnh chứ không tháo chăn nội vụ ra:)),nói vậy thôi chứ hầu hết mọi người cũng mang chăn riêng từ nhà đi mà. Buổi trưa hôm ấy cũng là một ngày đáng nhớ. Buổi sáng bọn mình đã thi nhau sai phạm các quy định trong khu quân sự như chưa sắp xếp đúng giày dép bên ngoài đúng nơi quy định, chưa xếp thẳng hàng khi có hiệu lệnh,... nên trưa hôm đó bọn mình bị thầy phạt tất cả phải chép bản cam kết nội vụ thay vì quay về phòng ngủ trưa. Có nhiều người chửi rủa lắm:)), mà sau này mới biết rằng thầy Tùng của bọn mình là một trong những thầy Đại đội trưởng hiền lành và dịu dàng nhất Hola.", "Sáng ngày mai, do bị thầy dọa kiểm tra nội vụ của một phòng bất chợt nên ai cũng phải biết thân biết phận tháo chăn nội vụ ra gấp, cả phòng tháo cả ra rồi gấp, trừ mình:)))", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjscQe4g11A48Bk5lq_Aaf0sfKRt9zJ6_YT92W7j7wkbLvU6uhuAmJFnhogOAC8azV8LoSuQrnTlT_mnv4R7UYJzErxPV-5SqeXiGUHWygSg3rkdDfnptHlHzXJ7XytUykfXztSaCQGPGYEutzwPBpoRjqDztGCMg1_76SSEtUukMMlnm_G2OZoPzImVuYd/s1600/IMG_20260906_095303.jpg | Hưởng đang tập gấp chăn nội vụ sau khi thấy chăn của Hoàng ở dưới gấp quá vuông.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghnOj05ty0OI3ydd4trUaglpiz-vgGMrgXXntyvRC-uogjolruWxmN0zhrMw12BZMhCaJQaqmY_SfaHILO_PgqiI2uiYxEEQQe8V1VBOui-czw06YRwpC5K5w5885QBM6t90385DAZvwHSCr_iRSNlPj-uoJKheQWUcqEVUzlGyN6opao9JRnn18O6w00S/s1600/IMG_20260906_183119.jpg | Khung cảnh hoàng hôn ở chiều thứ 2 tại Hola", "Buổi chiều hôm ấy, do cũng chưa thể nói chuyện với các bạn trong phòng nhiều, mình quyết định sang phòng bạn cấp ba 3 của mình chơi (cách đó 3 phòng), trùng hợp lại gặp một khoảnh khắc rất vui, đó là mỗi người đang hát karaoke với nhau.", "@vid 1", "Bọn mình học cả quốc phòng và thể chất nên phải hoàn thành trong 6 tuần chứ không như các trường khác thường là 4 tuần. Các tiết thể chất theo lịch thường được dạy vào buổi sáng, còn các tiết quốc phòng bọn mình sẽ học trong buổi chiều. Sáng bọn mình phải thức dậy lúc 5h30 sáng ( chủ nhật là 6h), cả phòng sẽ cùng ăn sáng và xếp nội vụ đến 6h40 thì cả đại đội cùng di chuyển xuống sân để học thể chất. Đến tầm 9h40 thì bọn mình giải tán, lên phòng nghỉ ngơi và chuẩn bị để xuống xếp hàng ăn cơm lúc 10h. Ăn cơm xong thì lên phòng nghỉ ngơi, ngủ đến 13h30 thì thức dậy và xuống học quốc phòng. Trong 3 tuần đầu, bọn mình chỉ học lý thuyết trong phòng, còn những tuần sau thì bắt đầu tập đội hình đội ngũ, ném lựu đạn, tập bắn súng,...Đến hơn 4h chiều thì bọn mình được nghỉ và lại lên phòng tắm rửa, chuẩn bị xuống ăn cơm lúc 5h chiều. Ăn cơm xong thì được tự do đi lại thảnh thơi. Mình hay cùng 2 bạn cùng phòng, Minh Châu và Hoàng, thường đi xung quanh khuôn viên trung tâm, vừa đichém gió đủ thứ trên đời rồi đợi đến 18h15, là thời gian mong chờ nhất: được phát điện thoại. Từ lúc đó, trong phòng gần như không ai nói với nhau câu nào:)). Người thì lướt tiktok, người thì gọi điện cho bố mẹ, chơi game,...Như thế đến 8h15 thì trưởng phòng phải thu điện thoại của các thành viên trong phòng để nộp vào trong tủ chung (bọn mình hầu như luôn ra nộp cuối). Mãi đến tuần cuối mình và các bạn trong phòng mới biết sự thật là trung đội 1 và nhiều phòng khác không nộp điện thoại...Thế nên là tuần cuối của kì quân sự bọn mình cũng quyết định không liêm nữa:)). Sau giờ nộp điện thoại là giờ điểm danh, tất cả các đại đội trong trung tâm phải tập trung ở dưới sân để điểm danh và nghe thầy đại đội trưởng dặn dò. Xong xuôi thì lên phòng để làm công việc riêng như đánh răng, tắm rửa,...đến 9h30 thì tiếng loa báo giờ đi ngủ kêu lên, tất cả các phòng phải tắt đèn. Phòng mình cũng vậy, nhưng bọn minh chưa thể ngủ luôn, mà anh em lại cùng nhau ngồi nói chuyện phiếm, ai chưa tắm thì tắm, cứ thế có những hôm nói chuyện đến 1h sáng vẫn chưa ngủ. Lúc đó mình nhận ra, không có điện thoại làm cho thời gian này vui hơn nhiều.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXJj1kgR4j-Zr2QvZhaFdfjImgLl-Fu7rTrZCtEoJHAiA5N4tS7TIBDbAGiS-5VeA3nsGOkzhdQ8m0jQYPAh_qk6TOPJWDfliKiOI6m7SZnYzWkqQ8PKutLSiYp0wkJ8kUfm6Yze5yGYC_g5iFOgRjSQfT1Jt_0D06ZNc8Bcf28s78dVq1QPa45aq3YLF1/s1600/IMG_20260907_184718%5B1%5D.jpg | Buổi sinh hoạt tối (18h40-19h), khắp hành lang ai cũng chăm chú sử dụng điện thoại mới được phát sau 1 ngày chờ mòn mỏi.", "@pic 1 | Minh Châu call cho bố mẹ, nói gì mà không ai hiểu", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbFrY4Xc-Ib2Rjli7dd3USDovxQtoM4Z4I6t3uOoYY1UZgzHoqLk5x3tyrYmMARC_B91clS5tCbsSBZsY380rQAwKX3FsW8f1H7GXtVvF3O7b-7UrCek9JvHTKdcecP1c_PvxwVraSVmeyQtnX0GVfZ8XPVqcdTdxYJYor03Q0_1KX2Owf0b1ZmxUjcBHn/s1600/IMG_20260910_201750%5B1%5D.jpg | \"Cựu phụ trách\" Nguyễn Đức Cảnh - người đã hứng những trận gank của thầy hồi đầu khóa cùng mình:))", "Một tuần đã trôi qua, mọi người cũng đã thân thiết hơn với nhau, thế nhưng không như câu slogan của trung tâm \"Hola-Nơi tình yêu bắt đầu\", đại đội mình-136 nam và 0 nữ, chỉ biết nhìn những cặp đôi của đại đội khác mới chớm nở.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuL_W96nwoj2_DQ9IXalH0eqYR-xWqgpOtxU8FD2S5eiZMKb-VCwSp0MujzvZ4DAXQcrDmPhGqudE11LS7b3bIpqnHQWOgRzY-YUNTMExdurfxpp6xHztuCk5gsu8iVvcYKQQ7V_LLoL4_6PJu4EcoltYCThb_9IUKSBW3aH-5zTg8dKbGElJHGDXgEd0N/s1600/IMG_20260913_071155%5B1%5D.jpg", "Mỗi thứ tư hàng tuần, bọn mình có lịch văn nghệ đại đội, ở đó mọi người có thể cùng nhau múa, hát. Đặc biệt nhất vẫn là sự hài hước, tích cực và năng động của Trung đội 3.", "@vid 2", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE1Cm6E8wWF47wWcw4rSwTk4oc5eJSZlr1nnx7MITo2jB2o-pFIH9RfZwZMcR6LlqIprv06Bwv4wjMyq0h-VobJGMon5TZY-y-qqC0ZDYW_zjDmb5efO-8IZdhBjVel5asCM8YajmC_Ryw2R5xsbdCk7_qZYjTFzpCiaiHGdhmtIjYywgrIBqq1GKmaTKQ/s1600/IMG_20260913_173340.jpg | Trung bình cảnh xếp hàng lên nhà ăn, cứ đến đoạn cầu thang là kẹt.", "Một sự kiện khó quên nữa đã diễn ra, đó là sinh nhật của Hưởng. Mọi người cùng góp tiền mua bánh, kẹo, nước uống ở Mini Mart và đợi đến khi hết giờ sinh hoạt đại đội, mọi người cùng nhau liên hoan, chụp ảnh và đăng video đầu tiên của phòng lên Tiktok.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihpTlv3a3vwtLKJGNmOMd3Bl0UftmHbtC6axCsBdVs9hUt_CDy0o62n4YdMnH1nYTWpsDA07NLWo-CDCEKHZye3wmc2Aw3CPAvQiEJUiHlyqU5YIThq52s0wwZYDNFVddHVa71qiMVh_tbFCTK-w4Y1IMkHlSYIM4rruPBXQh5qtsTA3U5oZltyl-w9Edx/s1600/6e36f988b514354a6c05.jpg | Người bấm chụp là Phong, trưởng phòng, hàng sau từ trái sang là mình, Hoàng, Bảo Châu, Đạt và Minh Châu, Bảo An là người bám vào lan can, ngồi dưới là Hưởng", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEib6zsGUc_KN4r6Nr1FQly4xaZ1l1cptnhoHQhP8cP2LtbSKkbGFUx7Wd8k9R6p8oUAFDdo-IvbUXtn-HBX_2vWLtXyBtGCrdf28_q9YhLTgRDPbf9VzAIBJmQkoV29kGJEqpwEgGSxEY7rTvCbe3pCKqYjqFK_MO8CxDaZKr9GjIhGr4aIh9cUh6OIjCLS/s1600/IMG_20260913_192439.jpg", "Không có bánh kem hay nến, Hưởng lại dùng web bánh sinh nhật online để thổi nến:)).", "Tối thứ 7 có lẽ là buổi tối đông vui nhất Hola, mọi người thi nhau ùa ra sân, rủ nhau đi ăn vặt, hẹn hò, chụp ảnh bởi 10h mới phải đi ngủ và ngày mai là chủ nhật. Mình và Cảnh đã quyết định rủ nhau đi làm bát mì ly cho thay đổi không khí.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAe5bxaP75AttPg3eXHsM-u14y-RJGjNDpi8_0o-ZwpFXxh03NRP1K-bsxfGdXt6hx2sEhTegNyDX2hCSvGhUnBP7qsf3Fw3VEQjZea2IIEBiAxygXNhntBpWc0DfBBpDywrmUnRWpUaAABN9dA_Pmg3I0nQ4cfmpBuIZUgCridczzl5FYumJnFAXTrbxO/s1600/IMG_20260919_193025.jpg", "Bát mì ly có lẽ là khổ nhất từ trước đến giờ, bọn mình mua mì xong thì luẩn quẩn đi tìm nước nóng, mãi mới lấy được thì quay lại không còn bàn để ngồi nên bọn mình quyết định ngồi ngay dưới chữ Hola. Nhưng bởi vì chỗ đó kiểu iconic ấy, nên mọi người muốn ra đấy chụp ảnh thế là bọn mình phải đứng dậy nhường chỗ cho mọi người chụp hình. Cuối cùng bọn mình đã tìm ra chỗ trong hình để ngồi, tưởng chừng cứ thế mà chill chill rồi ăn, ai ngờ trời đã nóng rồi, bọn mình còn chọn mì cay nên vừa ăn vừa toát mồ hôi, khổ kinh khủng, thế rồi ăn vội để lên phòng bật điều hòa cho mát.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEy3n0DkVSz1GH9omklryvfTZ-WHP2DvHNJxBmedcyUcE3TrOT-W0iVFwhauMVX4njisjvWiWoBKLWj95vKMeWe3rZqwla6oZ1BrI-ye3u-CDp8t5OF75H62vdV6YBMdalBzWopgcO6g7Hqtq-Pt0PAVLIwRYb_IzzjgdSeEBlOcuBLymm4nPyCc68NdIB/s1600/IMG_20260920_085805.jpg | Buổi khám sức khỏe", "Rồi 21 ngày đã trôi qua, bọn mình còn đùa nhau \"không muốn về\", nhưng thật sự có cảm giác ở đây càng lâu càng vui. Bọn mình thường rủ nhau đi chơi sau khi ăn, nói thử thứ chuyện trên đời, dường như không có điện thoại nên bọn mình mới có thể hòa tan được như thế. Cứ mỗi đêm, anh em lại cùng nhau xàm chuyện này chuyện nọ đến khuya muộn mới có người tắm, có người đi ngủ.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgSnZ6X6YsAfCiFJ6vFLP7yoP6gn2DLAkQlgEUfZIDhEzGDSN1knd7oIdUoLJktNF8d2bYnKJBupaHE97-R8GHG_2pMQ86TfFzlAiD18EvszoRMggymlBwRBYaNfDorYkRdWA772eN0XHCxfmzrXe1_gLRHpT8PsqK-DtSqvrzDht39MBLYtQgb0rEqEpo3/s1600/IMG_20260920_150208.jpg", "@vid 3 | Uno time", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgytHqrkyRhO4GRGZfWPgrpcswo6i6fvHJeX58GWvbDNFVL9RAFxBzFZSqXNpmgYeS3fQbZEgJUzot6wiCo7XXCxEe_4qmBYJKyE8bUVfb2QjNBb1ShqNF3_1yV_pLaSE-5VUpJXKrEARFIl6YcahaWKHlG1UeRl19u-d3l2K6KDRT8UDnCaWlnbL_JlI5h/s1600/IMG_20260920_181757.jpg | một buổi tối mất điện ở Hola.", "Những chuỗi sự kiện đáng mong chờ đã đến, lần lượt là Đêm trung thu và sinh nhật của An.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQg0Aog3900019SrxuiPlkfzU1_Ms4EqAKztwLMAlTJbVef1NHCSduHFJ34o2loUFfBPz1hpSMa7D-2TXjBmpOEVheA9MekeG2F5biTrWetX1aN-RmcIQzKXq_mCdbUsVrQVYQUtjo55nmD7LT7iI07QaAQ1SwkrsTY1hvcNuzfdPXbP97S_XMbaqqhaMY/s1600/IMG_20260925_202148.jpg", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiHYd9mKbt92JsJBB7dR_AphXiQo1rWWCE9MT3bZSPxqlpnWf4xLzerVk2M9l0PhdXOZK2dSJdUiKNngZNL9MAzJWOC-XCh3xMAvzGY2AiTSlR0ucFcF3A6XySODFx_koEtSJOyIzjCZsjm9kltjbJDhw-LpLx2068p6f1Y_C2Q9KBKq4y11FpgV-SEKu92/s1600/MVIMG_20260926_203226.jpg", "Sinh nhật của An cũng đã được nâng cấp hơn khi có bánh kem và nến, nhiều đồ cũng được tiếp tế từ Bảo Châu.", "Bọn mình cũng chia bánh cho phòng bên cạnh nữa, ăn còn thừa rất nhiều bánh kẹo.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhdL2LLgB1kpVfPNYctGjZh3omDdADz7-Iu9xeKRym6n4lqQp2qkLvsVUV5r8PzgUKOsnAC5ohjCNaYeyUhX6rJgQDesyStiemZ0LzE-XcxSJ97DrVPhOuDIEvzCwP_nOvV7LodObOE9jbDJ9cY-zU07dnCm-hnhKF3ERujiTN6hg3vHbSsvGCdkNe5yXe/s1600/image.png | Anh em lôi long bào ra mặc chạy khắp hành lang:)).", "@vid 4 | Phép màu phiên bản 311", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3gPUmTT5vrdgT8d18KTxYq0dCCsQ64YCj3wuBAFBUJQDFP4127XS-OFxs3tTcewtv9Y66rr2ruGy6e1IR_fkIuGN8neiVjJRjBfQ25Su72bXxPR9Xny6kUjMlzQmpElaw8B3Hpep99U43R0_8gZavSZ2cPbNkOtFfb23owSOdUJFeUmNQ9pdau3tJKkrM/s1600/Screenshot_2026-10-01-20-10-38-690_com.ss.android.ugc.trill.jpg | Lập chuỗi thôi", "Cuối cùng những ngày cuối cũng đã đến, đêm Gala sắp tới mỗi đại đội phải chuẩn bị một tiết mục văn nghệ. Và mình đã may mắn được chọn vào nhóm văn nghệ của đại đội mình và đại đội 4 kết hợp.", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihBC_loUxGhuam_dr7z1f4vlOxPXKL-kZzyGQrmFrf74fMm36e5P9AROnqGYAPD0fkqaQZLPLaJogOcqvIaguuv_wV8kV4XOk_clX8ToioQsZBxYvVixolLHLrKELpmdT4dz2tN8WorCaMaDVnttzsQobRXW7DUB7EVyKp60eNo9eXB4f1KMa_PdhyphenhyphenaAT_/s1600/IMG_20261002_202009.jpg | Những buổi tập văn nghệ đầu tiên", "Một đêm nào đó, cả phòng tự dưng nảy ra ý tưởng mua áo đồng phục phòng nên anh em đã chốt đặt áo", "@img https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjY4FZFBtZk2fZcNiGfz2S3IbDP6haaUBXPJZwVZsakF3XE5CMaLWv3X23JTyqpW0WLcNBwfwQ2YWfnvs4R1hyphenhypheny4nHuDl7hhwsgZ1FdoD5X9I1pQYp9ga7Ce9itpv7-HbmmRAm85ShRiIyJAYhFiumcl6jg7VobFZvNBkRnrNnNan2RDiKtQkzkFnxLGJ__/s1600/IMG_20261006_181742.jpg", "Vậy là đã đến ngày cuối cùng, sáng sớm bọn mình đã thức từ lúc 4 rưỡi để làm vài công việc chuẩn bị như trả đồ sinh hoạt, trả quân phục, dọn dẹp phòng,...Đến 5 rưỡi thì mọi người cùng hô khẩu lệnh lần cuối, lần này có vẻ như mọi người hô to và rõ ràng nhất, tự dưng lúc này mình lại có cảm giác lưu luyến nơi này vô cùng, mặc dù mình vẫn ở đây nội trú cả năm nhất, nhưng căn phòng ấy, những người bạn ấy thì có lẽ mình sẽ khó để gặp lại nữa. Ăn sáng xong rồi đến 7h thì bọn mình mang balo, vali xuống dưới sân trước tòa D1. Ngồi đợi một hồi lâu thì bọn mình vào làm thủ tục nhận thẻ sinh viên nội trú. Đến tầm 11h thì cả đại đội đi ăn và ra điểm danh lần cuối cùng trước khi chia nhóm nội trú và nhóm còn lại để chia tay nhau.", "@pic 2 | Căn phòng sau khi mọi người dọn đồ ra", "Một kì quân sự mà chắc chắn mình sẽ không bao giờ quên được. Đó có lẽ là khoảng thời gian cuối cùng mà bọn mình được hồn nhiên, vô lo vô nghĩ trước khi bắt đầu một cuộc hành trình mới. Thật sự mình vô cùng biết ơn đến UET, Trung tâm GDQP&AN HOLA , thầy Trần Thanh Tùng và đặc biệt là những người bạn vô cùng tốt bụng và hài hước đã góp phần làm nên một kỷ niệm đẹp trong mình."];
+const backBtn=`<a class="goback" href="#home" aria-label="Quay lại"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>`;
+const featCard=()=>`<a class="news" href="#${FEAT.id}"><img src="${FEAT.img}" width="1280" height="921" alt="Ảnh chụp chung cả đại đội tại Hola"><span class="txt"><span class="kick">Kỷ niệm</span><span class="head">${FEAT.t}</span></span></a>`;
+// ====== KẾT NỐI SUPABASE (bài viết, album, giao diện, trang quản trị) ======
+// Dán Project URL và Publishable key (anon) vào giữa hai dấu ngoặc kép
+const SUPA_URL="https://yunnygsuskqplshyqffj.supabase.co/rest/v1/".trim().replace(/\/(rest\/v1)?\/*$/,"");
+const SUPA_KEY="sb_publishable_8BAVkaeWpkmU7GI4ipC9xA_IIUYmO4O";
+const ON=!!(SUPA_URL&&SUPA_KEY);
+const PUB=SUPA_URL+"/storage/v1/object/public/media/";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HEX=/^#[0-9a-f]{6}$/i;
+const DEF={type:"color",c1:"#142247",c2:"#0d1730",angle:135,dim:0,url:""};
+let saved=null;try{saved=JSON.parse(localStorage.getItem("theme")||"null")}catch{}
+function applyTheme(t){
+const b=document.body.style;b.background="";if(!t)return;
+const c1=HEX.test(t.c1)?t.c1:DEF.c1,c2=HEX.test(t.c2)?t.c2:c1;
+if(t.type==="gradient")b.background=`linear-gradient(${Math.round(+t.angle||0)%361}deg,${c1},${c2}) fixed`;
+else if(t.type==="image"&&/^https?:\/\//.test(t.url||"")){const a=Math.min(70,Math.max(0,+t.dim||0))/100;b.background=`linear-gradient(rgba(0,0,0,${a}),rgba(0,0,0,${a})) fixed,url("${encodeURI(t.url).replace(/"/g,"%22")}") center/cover fixed`}
+else b.background=c1}
+let sess=null;try{sess=JSON.parse(localStorage.getItem("sess")||"null")}catch{}
+const saveSess=s=>{sess=s;try{s?localStorage.setItem("sess",JSON.stringify(s)):localStorage.removeItem("sess")}catch{}};
+async function token(){
+if(!sess)return null;
+if(sess.exp-Date.now()<60000){
+try{const r=await fetch(SUPA_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SUPA_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sess.refresh})});
+if(!r.ok)throw 0;const d=await r.json();saveSess({at:d.access_token,refresh:d.refresh_token,exp:Date.now()+d.expires_in*1000})}
+catch{saveSess(null);return null}}
+return sess.at}
+async function api(path,o={},auth=false){
+const t=auth?await token():null;
+if(auth&&!t)throw new Error("auth");
+const h={apikey:SUPA_KEY,...o.headers};
+const bearer=t||(SUPA_KEY.startsWith("sb_")?null:SUPA_KEY);if(bearer)h.Authorization="Bearer "+bearer;
+if(o.body!==undefined&&!(o.body instanceof Blob)&&!h["Content-Type"])h["Content-Type"]="application/json";
+const r=await fetch(SUPA_URL+path,{...o,headers:h});
+if(!r.ok){const er=new Error("http "+r.status);er.detail=path.split("?")[0]+" → "+r.status+" "+(await r.text().catch(()=>"")).slice(0,300);throw er}
+return r}
+const mapPost=r=>({id:r.id,t:r.title,tag:r.tag||"",x:String(r.body||"").split(/\n+/).filter(Boolean)});
+const isVid=u=>/\.(mp4|webm)$/i.test(u);
+async function loadData(){
+if(!ON)return;
+try{
+const [a,b,c]=await Promise.all([api("/rest/v1/posts?select=*&order=created_at.desc"),api("/rest/v1/album?select=*&order=created_at.asc"),api("/rest/v1/site?select=*&key=eq.theme")]);
+const P=await a.json(),A=await b.json(),S=await c.json();
+posts=P.map(mapPost);paper=A.filter(x=>x.kind==="paper").map(x=>x.url);digital=A.filter(x=>x.kind==="digital").map(x=>x.url);
+saved=S[0]?S[0].value:null;try{saved?localStorage.setItem("theme",JSON.stringify(saved)):localStorage.removeItem("theme")}catch{}
+}catch{}}
+// ====== TRANG QUẢN TRỊ (#admin) ======
+const D={posts:[],album:[],theme:{...DEF}};
+let tab="theme",editing=null;
+const EXT={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm"};
+const msg=t=>{const m=v.querySelector("#am");if(m)m.textContent=t};
+function loginView(m=""){v.innerHTML='<div class="adm"><h1>Đăng nhập quản trị</h1><section><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button>Đăng nhập</button><button type="button" data-a="forgot">Quên mật khẩu?</button><p id="am" role="status">'+esc(m)+'</p></form></section></div>'}
+// Quên mật khẩu: link trong email trả về trang này kèm mã đăng nhập tạm ở phần sau dấu #
+let recovering=false,linkErr="";
+(()=>{const q=new URLSearchParams(location.hash.slice(1));
+if(q.get("type")==="recovery"&&q.get("access_token")){saveSess({at:q.get("access_token"),refresh:q.get("refresh_token"),exp:Date.now()+(+q.get("expires_in")||3600)*1000});recovering=true}
+else if(q.get("error_code")||q.get("error"))linkErr="Link đặt lại mật khẩu đã hết hạn hoặc đã dùng. Bấm Quên mật khẩu để nhận link mới.";
+else return;
+history.replaceState(null,"",location.pathname+location.search+"#admin")})();
+function newPwView(){v.innerHTML='<div class="adm"><h1>Đặt mật khẩu mới</h1><section><form id="rf"><input id="p1" type="password" placeholder="Mật khẩu mới (ít nhất 8 ký tự)" autocomplete="new-password" minlength="8" required><input id="p2" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" minlength="8" required><button>Lưu mật khẩu</button><p id="am" role="status"></p></form></section></div>'}
+async function forgot(btn){
+const em=v.querySelector("#em");
+if(!em.value.trim()||!em.checkValidity()){msg("Nhập email quản trị vào ô Email rồi bấm Quên mật khẩu.");em.focus();return}
+btn.disabled=true;msg("Đang gửi email...");
+try{await api("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:JSON.stringify({email:em.value.trim()})});
+msg("Nếu email đúng, bạn sẽ nhận được link đặt lại mật khẩu. Hãy xem cả mục thư rác.")}
+catch(er){msg(er.message==="http 429"?"Bạn yêu cầu quá nhiều lần. Đợi một lúc rồi thử lại.":"Chưa gửi được email. Bạn thử lại sau.")}
+setTimeout(()=>btn.disabled=false,60000)}
+async function setPassword(){
+const a=v.querySelector("#p1").value;
+if(a!==v.querySelector("#p2").value){msg("Hai mật khẩu chưa giống nhau.");return}
+msg("Đang lưu...");
+try{await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:a})},true);recovering=false;await admin();msg("Đã đổi mật khẩu.")}
+catch(er){msg(er.message==="auth"||er.message==="http 401"||er.message==="http 403"?"Phiên đặt lại đã hết hạn. Tải lại trang #admin, đăng xuất rồi bấm Quên mật khẩu.":er.message==="http 422"?"Mật khẩu bị từ chối. Chọn mật khẩu khác, dài và khó đoán hơn.":"Chưa đổi được mật khẩu. Bạn thử lại.")}}
+async function admin(){
+if(!ON){v.innerHTML="<h1>Quản trị</h1><p>Chưa nối Supabase: hãy điền SUPA_URL và SUPA_KEY trong file index.html.</p>";return}
+if(!await token()){recovering=false;const m=linkErr;linkErr="";if(location.hash==="#admin")loginView(m);return}
+if(recovering){newPwView();return}
+v.innerHTML='<div class="adm"><h1>Quản trị</h1><p>Đang tải...</p></div>';
+try{
+const [a,b,c]=await Promise.all([api("/rest/v1/posts?select=*&order=created_at.desc",{},true),api("/rest/v1/album?select=*&order=created_at.asc",{},true),api("/rest/v1/site?select=*&key=eq.theme",{},true)]);
+D.posts=await a.json();D.album=await b.json();const s=await c.json();D.theme={...DEF,...(s[0]?s[0].value:{})};
+if(location.hash==="#admin")adminView()
+}catch(e){if(location.hash==="#admin")v.innerHTML='<div class="adm"><h1>Quản trị</h1><p>Không tải được dữ liệu. Hãy kiểm tra bạn đã chạy đoạn SQL tạo bảng chưa, hoặc đăng nhập lại.</p><p><small>Chi tiết lỗi: '+esc(e.detail||e.message)+'</small></p><button data-a="out">Đăng xuất</button></div>'}}
+function adminView(m=""){
+const tabs=[["theme","Giao diện"],["album","Album"],["posts","Bài viết"]];
+v.innerHTML=`<div class="adm"><h1>Quản trị</h1><div class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-k="${k}"${k===tab?' class="on"':""}>${l}</button>`).join("")}<button data-a="out">Đăng xuất</button></div><p id="am" role="status">${esc(m)}</p>${tab==="theme"?themeV():tab==="album"?albumV():postsV()}</div>`;
+if(tab==="theme")applyTheme(D.theme);else applyTheme(saved)}
+function themeV(){const t=D.theme,r=(k,l)=>`<label><input type="radio" name="tt" value="${k}"${t.type===k?" checked":""}> ${l}</label>`;
+return `<section><h2>Hình nền</h2><div class="row">${r("color","Một màu")}${r("gradient","Chuyển màu")}${r("image","Ảnh nền")}</div>
+<label>Màu 1<input type="color" id="c1" value="${esc(t.c1)}"></label>
+<label>Màu 2 (cho chuyển màu)<input type="color" id="c2" value="${esc(t.c2)}"></label>
+<label>Góc chuyển màu<input type="range" id="an" min="0" max="360" value="${+t.angle||0}"></label>
+<label>Ảnh nền ${t.url?"(đã có ảnh)":"(chưa có)"}<input type="file" id="bgf" accept="image/*"></label>
+<label>Độ tối phủ lên ảnh nền<input type="range" id="dm" min="0" max="70" value="${+t.dim||0}"></label>
+<p>Mọi thay đổi hiện ngay để bạn xem thử. Bấm Lưu thì mọi người mới thấy.</p>
+<div class="row"><button data-a="savetheme">Lưu giao diện</button><button data-a="resettheme">Về mặc định</button></div></section>`}
+function albumV(){return ["paper","digital"].map(k=>{const rows=D.album.filter(x=>x.kind===k);
+return `<section><h2>${k==="paper"?"Album giấy":"Ảnh số và video"} (${rows.length})</h2><div class="thumbs">${rows.map(x=>`<figure>${isVid(x.url)?`<video src="${esc(x.url)}" muted preload="metadata"></video>`:`<img src="${esc(x.url)}" alt="">`}<button data-a="delimg" data-id="${esc(x.id)}" aria-label="Xóa">×</button></figure>`).join("")||"<p>Chưa có.</p>"}</div>
+<label>Thêm ${k==="paper"?"ảnh":"ảnh hoặc video (mp4, webm, tối đa 50 MB)"}<input type="file" multiple class="up" data-k="${k}" accept="${k==="paper"?"image/*":"image/*,video/mp4,video/webm"}"></label></section>`}).join("")}
+function postsV(){const e=editing?D.posts.find(p=>p.id===editing):null;
+return `<section><h2>${e?"Sửa bài":"Viết bài mới"}</h2><form id="pf"><input id="pt" placeholder="Tiêu đề" maxlength="120" required value="${esc(e?e.title:"")}"><input id="pg" placeholder="Chủ đề" maxlength="40" value="${esc(e?e.tag:"")}"><textarea id="pb" rows="9" placeholder="Nội dung. Mỗi dòng là một đoạn. Dòng ảnh: @img đường-dẫn | chú thích" required>${esc(e?e.body:"")}</textarea><label>Chèn ảnh vào bài (thêm một dòng @img ở cuối nội dung)<input type="file" id="pimg" accept="image/*"></label><div class="row"><button>${e?"Cập nhật":"Đăng bài"}</button>${e?'<button type="button" data-a="cancel">Hủy</button>':""}</div></form></section>
+<section><h2>Bài đã đăng (${D.posts.length})</h2>${D.posts.map(p=>`<article><b>${esc(p.title)}</b> <small>${esc(p.tag)}</small><div class="row"><button data-a="edit" data-id="${esc(p.id)}">Sửa</button><button data-a="delpost" data-id="${esc(p.id)}">Xóa</button></div></article>`).join("")||"<p>Chưa có bài nào.</p>"}</section>`}
+function readTheme(){const q=s=>v.querySelector(s);return {type:(q("[name=tt]:checked")||{}).value||"color",c1:q("#c1").value,c2:q("#c2").value,angle:+q("#an").value,dim:+q("#dm").value,url:D.theme.url||""}}
+async function prep(f,max){
+if(!/^image\/(jpeg|png|webp)$/.test(f.type))return f;
+try{const bm=await createImageBitmap(f),s=Math.min(1,max/Math.max(bm.width,bm.height));
+const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*s));c.height=Math.max(1,Math.round(bm.height*s));
+c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+const b=await new Promise(r=>c.toBlob(r,f.type==="image/jpeg"?"image/jpeg":"image/webp",.86));
+return b&&b.size<f.size?b:f}catch{return f}}
+async function upload(folder,f,max=1800){
+if(f.type.startsWith("video/")&&f.size>50*1048576)throw new Error("big");
+const b=await prep(f,max),ext=EXT[b.type];if(!ext)throw new Error("type");
+const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+await api("/storage/v1/object/media/"+path,{method:"POST",body:b,headers:{"Content-Type":b.type}},true);
+return {path,url:PUB+path}}
+const rm=p=>api("/storage/v1/object/media/"+p,{method:"DELETE"},true).catch(()=>{});
+const slug=t=>norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"bai";
+function sync(){posts=D.posts.map(mapPost);paper=D.album.filter(x=>x.kind==="paper").map(x=>x.url);digital=D.album.filter(x=>x.kind==="digital").map(x=>x.url)}
+async function reload(){const [a,b]=await Promise.all([api("/rest/v1/posts?select=*&order=created_at.desc",{},true),api("/rest/v1/album?select=*&order=created_at.asc",{},true)]);D.posts=await a.json();D.album=await b.json();sync()}
+async function saveTheme(t){await api("/rest/v1/site?on_conflict=key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({key:"theme",value:t})},true);saved=t;try{localStorage.setItem("theme",JSON.stringify(t))}catch{}}
+const inAdmin=()=>location.hash==="#admin";
+v.addEventListener("input",e=>{if(inAdmin()&&tab==="theme"&&v.querySelector("#c1")){D.theme={...D.theme,...readTheme()};applyTheme(D.theme)}});
+v.addEventListener("change",async e=>{
+if(!inAdmin())return;const el=e.target;
+try{
+if(el.id==="pimg"&&el.files[0]){msg("Đang tải ảnh...");const {url}=await upload("posts",el.files[0],1800);const t=v.querySelector("#pb");t.value=(t.value.trim()?t.value.trimEnd()+"\n":"")+"@img "+url+"\n";el.value="";msg("Đã chèn ảnh vào cuối bài. Muốn có chú thích thì thêm | chú thích sau đường dẫn; muốn đổi vị trí thì cắt và dán dòng @img.")}
+else if(el.id==="bgf"&&el.files[0]){msg("Đang tải ảnh nền...");const old=D.theme.url,{url}=await upload("bg",el.files[0],2200);
+D.theme={...D.theme,...readTheme(),type:"image",url};adminView("Đã tải ảnh nền. Bấm Lưu giao diện để áp dụng.")}
+else if(el.classList.contains("up")&&el.files.length){const k=el.dataset.k,fs=[...el.files];let ok=0;
+for(const f of fs){msg(`Đang tải ${ok+1}/${fs.length}...`);
+try{const {path,url}=await upload(k,f);
+const r=await api("/rest/v1/album",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({kind:k,url,path})},true);
+D.album.push((await r.json())[0]);ok++}catch(er){if(er.message==="big"||er.message==="type")msg("Bỏ qua một tệp quá lớn hoặc không hỗ trợ.");else throw er}}
+sync();adminView(`Đã thêm ${ok}/${fs.length} tệp.`)}
+}catch{msg("Tải lên không thành công. Bạn kiểm tra lại đăng nhập và thử lại.")}});
+v.addEventListener("submit",async e=>{
+const f=e.target;if(!["lf","pf","rf"].includes(f.id))return;e.preventDefault();
+if(f.id==="rf"){await setPassword();return}
+if(f.id==="lf"){const m=v.querySelector("#am");m.textContent="Đang đăng nhập...";
+try{const r=await fetch(SUPA_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SUPA_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:v.querySelector("#em").value,password:v.querySelector("#pw").value})});
+if(!r.ok)throw 0;const d=await r.json();saveSess({at:d.access_token,refresh:d.refresh_token,exp:Date.now()+d.expires_in*1000});admin()}
+catch{m.textContent="Sai email hoặc mật khẩu."}return}
+const body={title:v.querySelector("#pt").value.trim(),tag:v.querySelector("#pg").value.trim(),body:v.querySelector("#pb").value.trim()};
+try{if(editing)await api("/rest/v1/posts?id=eq."+encodeURIComponent(editing),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify(body)},true);
+else await api("/rest/v1/posts",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({id:slug(body.title)+"-"+Date.now().toString(36),...body})},true);
+const was=editing;editing=null;await reload();adminView(was?"Đã cập nhật bài.":"Đã đăng bài.")}
+catch{msg("Lưu bài không thành công. Bạn thử lại.")}});
+v.addEventListener("click",async e=>{
+const b=e.target.closest("[data-a]");if(!b||!inAdmin())return;const a=b.dataset.a;
+try{
+if(a==="forgot")await forgot(b);
+else if(a==="tab"){tab=b.dataset.k;editing=null;adminView()}
+else if(a==="out"){saveSess(null);applyTheme(saved);loginView()}
+else if(a==="savetheme"){D.theme={...D.theme,...readTheme()};await saveTheme(D.theme);msg("Đã lưu giao diện.")}
+else if(a==="resettheme"){D.theme={...DEF};await saveTheme(D.theme);adminView("Đã về mặc định.")}
+else if(a==="edit"){editing=b.dataset.id;adminView();v.querySelector("#pt").focus()}
+else if(a==="cancel"){editing=null;adminView()}
+else if(a==="delpost"){if(!confirm("Xóa bài này?"))return;await api("/rest/v1/posts?id=eq."+encodeURIComponent(b.dataset.id),{method:"DELETE"},true);if(editing===b.dataset.id)editing=null;await reload();adminView("Đã xóa bài.")}
+else if(a==="delimg"){if(!confirm("Xóa tệp này?"))return;const row=D.album.find(x=>String(x.id)===b.dataset.id);
+await api("/rest/v1/album?id=eq."+encodeURIComponent(b.dataset.id),{method:"DELETE"},true);if(row&&row.path)await rm(row.path);await reload();adminView("Đã xóa tệp.")}
+}catch{msg("Thao tác không thành công. Bạn thử lại hoặc đăng nhập lại.")}});
+function album(){
+const ph=t=>`<span>${t}</span>`;
+const pages=(paper.length?paper.map(n=>`<img src="${esc(n)}" alt="Ảnh album giấy">`):[1,2,3,4,5,6].map(i=>ph("Trang "+i+": chưa có ảnh")));
+const cards=(digital.length?digital.map(n=>isVid(n)?`<video src="${esc(n)}" controls playsinline></video>`:`<img src="${esc(n)}" alt="Ảnh kỹ thuật số">`):[1,2].map(()=>ph("Chưa có ảnh hoặc video")));
+v.innerHTML=`<h1>Album</h1><h2>Album giấy</h2><div class="book" role="button" tabindex="0" aria-label="Lật trang album"></div><div class="ctl"><button id="pv">Lật lại</button><output id="no"></output><button id="nx">Lật trang</button></div><h2>Ảnh số và video</h2><div class="deep">${cards.map(c=>`<div class="tilt"><div>${c}</div></div>`).join("")}</div>`;
+const bk=v.querySelector(".book"),pv=v.querySelector("#pv"),nx=v.querySelector("#nx"),N=14;let busy=false;
+if(pages.length%2)pages.push("");
+const hard=t=>`<div class="hard">${t}</div>`;
+pages.unshift(hard("<b>Duy</b>"),hard(""));pages.push(hard(""),hard(""));
+const M=pages.length/2,sheet=i=>`<div class="sheet">${pages[i]||""}</div>`;
+let n=0;
+const half=(side,i)=>`<div class="half ${side}">${i>=0&&i<2*M?sheet(i):""}</div>`;
+function rest(){bk.innerHTML=half("l",2*n-1)+half("r",2*n);pv.disabled=!n;nx.disabled=n===M;v.querySelector("#no").textContent=n===0?"Bìa trước":n===M?"Bìa sau":"Tờ "+n+" / "+(M-1);bk.style.transform=shift(n)}
+function shift(i){return"translateX("+(i===0?-25:i===M?25:0)+"%)"}
+function turn(d){
+const to=n+d;if(busy||to<0||to>M)return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){n=to;rest();return}
+busy=true;bk.style.transform=shift(to);const k0=d>0?n:to,stiff=k0===0||k0===M-1,w=bk.clientWidth/2,s=w/N;
+bk.innerHTML=half("l",2*k0-1)+half("r",2*k0+2);
+const S=[];let par=bk;
+for(let i=0;i<N;i++){const e=document.createElement("div");e.className="strip";e.style.width=s+"px";e.style.left=i?s+"px":"50%";
+e.innerHTML=`<div class="cut"><div class="in" style="width:${w}px;left:${-i*s}px">${sheet(2*k0)}</div><i></i></div><div class="cut rear"><div class="in" style="width:${w}px;left:${(i+1)*s+1-w}px">${sheet(2*k0+1)}</div><i></i></div>`;
+par.appendChild(e);S.push(e);par=e}
+let t0;
+function step(now){
+if(!bk.isConnected)return;
+t0??=now;const t=Math.min(1,(now-t0)/1100),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,p=d>0?k:1-k;
+const base=-180*p,bend=stiff?0:Math.sin(Math.PI*p)*38;let prev=0;
+S.forEach((e,i)=>{const a=Math.max(-180,Math.min(0,base+bend*(2*i/(N-1)-1)));e.style.transform=`rotateY(${a-prev}deg)`;prev=a;
+const sh=Math.abs(Math.sin(a*Math.PI/180))*.38;e.querySelectorAll(":scope>.cut>i").forEach(x=>x.style.opacity=sh)});
+bk.style.setProperty("--cast",Math.sin(Math.PI*p)*.45);
+if(t<1)requestAnimationFrame(step);else{n=to;busy=false;rest()}
+}
+step(performance.now());requestAnimationFrame(step);
+}
+pv.onclick=()=>turn(-1);nx.onclick=()=>turn(1);
+bk.onclick=e=>{const r=bk.getBoundingClientRect();turn(n===0?1:n===M?-1:e.clientX-r.left<r.width/2?-1:1)};
+bk.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="Enter")turn(1);if(e.key==="ArrowLeft")turn(-1)};
+rest();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.querySelectorAll(".tilt").forEach(t=>{const c=t.firstChild;
+t.onpointermove=e=>{const r=t.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${a*18}deg) rotateX(${-b*18}deg) scale(1.03)`};
+t.onpointerleave=t.onpointerup=t.onpointercancel=()=>c.style.transform=""});
+}
+function bodyHtml(L){return L.map(s=>{
+let m=s.match(/^@img\s+(https:\/\/\S+?)(?:\s*\|\s*(.*))?$/);
+if(m)return `<figure class="pic"><img src="${esc(m[1])}" loading="lazy" decoding="async" alt="${esc(m[2]||"")}">${m[2]?`<figcaption>${esc(m[2])}</figcaption>`:""}</figure>`;
+m=s.match(/^@vid\s+(\d+)(?:\s*\|\s*(.*))?$/);
+if(m&&VIDS[m[1]])return `<figure class="pic vid2"><video controls playsinline preload="metadata" poster="${VIDS[m[1]].poster}" src="${VIDS[m[1]].src}"></video>${m[2]?`<figcaption>${esc(m[2])}</figcaption>`:""}</figure>`;
+m=s.match(/^@pic\s+(\d+)(?:\s*\|\s*(.*))?$/);
+if(m&&IMGS[m[1]])return `<figure class="pic"><img src="${IMGS[m[1]]}" decoding="async" alt="${esc(m[2]||"")}">${m[2]?`<figcaption>${esc(m[2])}</figcaption>`:""}</figure>`;
+m=s.match(/^@video\s+(https:\/\/\S+?)(?:\s*\|\s*(.*))?$/);
+if(m)return `<p class="vid"><a href="${esc(m[1])}" target="_blank" rel="noopener">▶ Xem video${m[2]?": "+esc(m[2]):""}</a></p>`;
+return `<p>${esc(s)}</p>`}).join("")}
+const textOnly=L=>L.filter(s=>s[0]!=="@");
+v.addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG"&&i.closest(".pic")){const a=document.createElement("a");a.className="miss";a.href="https://okkobaby23.blogspot.com/2026/12/luc-au-nghe-tin-phai-i-hoc-quan-su-ngay.html";a.target="_blank";a.rel="noopener";a.textContent="Ảnh chưa hiển thị được. Xem ảnh gốc trên Blogger";i.replaceWith(a)}},true);
+// ====== NHẠC NỀN BÀI "KỶ NIỆM 42 NGÀY" ======
+const bgm=document.getElementById("bgm");bgm.volume=.7;bgm.loop=true;bgm.addEventListener("ended",()=>{if(bgmOn){bgm.currentTime=0;bgm.play().catch(()=>{})}});
+const IC={
+note:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V7.8l8-1.7V12.6A3.5 3.5 0 1 0 21 16V3.5z" transform="translate(-1 0)"/></svg>',
+play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+pause:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>',
+vol:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+mute:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6"/></svg>'};
+const bgmUI=`<div class="bgm"><div class="bgmi"><button type="button" id="bgmNote" aria-label="Nhạc nền" aria-expanded="false" aria-controls="bgmPop">${IC.note}</button><div id="bgmPop" role="group" aria-label="Trình phát nhạc" hidden><p class="nm">Một Thời - Truant Fu</p><div class="ctl2"><button type="button" id="bgmPlay"></button><button type="button" id="bgmVol" aria-label="Âm lượng" aria-expanded="false">${IC.vol}</button><input type="range" id="bgmRange" min="0" max="100" step="1" aria-label="Chỉnh âm lượng" hidden></div></div></div></div>`;
+let bgmOn=false,bgmWait=false;
+function bgmSync(){
+const p=v.querySelector("#bgmPlay");if(!p)return;
+p.innerHTML=bgm.paused?IC.play:IC.pause;p.setAttribute("aria-label",bgm.paused?"Phát nhạc":"Tạm dừng nhạc");
+v.querySelector("#bgmNote").classList.toggle("on",!bgm.paused);
+v.querySelector("#bgmRange").value=bgm.muted?0:Math.round(bgm.volume*100);
+v.querySelector("#bgmVol").innerHTML=bgm.muted||bgm.volume===0?IC.mute:IC.vol}
+function bgmStart(){
+if(!bgmOn){bgmOn=true;bgm.currentTime=0;bgm.muted=false;bgm.play().catch(()=>{bgmWait=true})}
+bgmSync()}
+const vPlay=new Set();let vResume=false;
+function bgmStop(){vPlay.clear();vResume=false;if(!bgmOn)return;bgmOn=false;bgmWait=false;bgm.pause();bgm.currentTime=0}
+// Xem video trong bài: nhạc nền tạm dừng, video dừng hoặc hết thì nhạc phát tiếp
+v.addEventListener("play",e=>{const m=e.target;if(m.tagName!=="VIDEO")return;
+document.querySelectorAll("#v video").forEach(o=>{if(o!==m&&!o.paused)o.pause()});
+vPlay.add(m);if(bgmOn&&!bgm.paused){vResume=true;bgm.pause()}},true);
+const vDone=e=>{const m=e.target;if(m.tagName!=="VIDEO")return;vPlay.delete(m);
+if(!vPlay.size&&vResume&&bgmOn){vResume=false;bgm.play().catch(()=>{})}};
+// Cuộn khỏi khung video thì tự tạm dừng, cuộn lại thấy một phần khung thì tự phát tiếp
+const vIO=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target;
+if(!e.isIntersecting){if(!m.paused&&!m.ended){m._auto=true;m.pause()}}
+else if(m._auto){m._auto=false;m.play().catch(()=>{})}}));
+function watchVideos(){vIO.disconnect();v.querySelectorAll("video").forEach(x=>vIO.observe(x))}
+v.addEventListener("play",e=>{if(e.target.tagName==="VIDEO")e.target._auto=false},true);
+v.addEventListener("pause",vDone,true);v.addEventListener("ended",vDone,true);
+bgm.addEventListener("play",bgmSync);bgm.addEventListener("pause",bgmSync);bgm.addEventListener("volumechange",bgmSync);
+// Trình duyệt chặn tự phát (vào thẳng link bài): phát ngay lần chạm đầu tiên
+const bgmKick=e=>{if(bgmOn&&bgmWait&&!e.target.closest(".bgm")){bgmWait=false;bgm.play().catch(()=>{})}};
+addEventListener("pointerdown",bgmKick,true);addEventListener("keydown",bgmKick,true);
+document.addEventListener("click",e=>{
+const pop=v.querySelector("#bgmPop");if(!pop)return;const t=e.target;
+if(t.closest("#bgmNote")){pop.hidden=!pop.hidden;t.closest("#bgmNote").setAttribute("aria-expanded",String(!pop.hidden))}
+else if(t.closest("#bgmPlay")){bgmWait=false;bgm.paused?bgm.play().catch(()=>{}):bgm.pause()}
+else if(t.closest("#bgmVol")){const r=v.querySelector("#bgmRange");r.hidden=!r.hidden;t.closest("#bgmVol").setAttribute("aria-expanded",String(!r.hidden))}
+else if(!t.closest("#bgmPop")){pop.hidden=true;v.querySelector("#bgmNote").setAttribute("aria-expanded","false")}});
+addEventListener("scroll",()=>{const b=v.querySelector(".bgm");if(b)b.classList.toggle("fix",b.getBoundingClientRect().top<12)},{passive:true});
+document.addEventListener("input",e=>{if(e.target.id==="bgmRange"){bgm.muted=false;bgm.volume=e.target.value/100}});
+document.addEventListener("keydown",e=>{const pop=v.querySelector("#bgmPop");if(e.key==="Escape"&&pop&&!pop.hidden){pop.hidden=true;const n=v.querySelector("#bgmNote");n.setAttribute("aria-expanded","false");n.focus()}});
+function show(){
+const h=location.hash.slice(1),p=posts.find(q=>q.id===h);
+if(h!=="admin")applyTheme(saved);
+if(h!==FEAT.id)bgmStop();
+if(p)v.innerHTML=`<div class="ptitle">${backBtn}<h1>${esc(p.t)}</h1></div><small>${esc(p.tag)}</small>`+bodyHtml(p.x)+'<a href="#home">Về danh sách bài</a>';
+else if(h===FEAT.id){v.innerHTML=`<div class="story"><div class="ptitle">${backBtn}<h1>${FEAT.t}</h1>${bgmUI}</div>${bodyHtml(FEAT_BODY)}<p class="recap"><a href="https://www.facebook.com/reel/1366364679894040" target="_blank" rel="noopener">Video Recap của Đại Đội 1 K191</a></p><a href="#home">Về danh sách bài</a></div>`;bgmStart();watchVideos()}
+else if(h==="admin")admin();
+else if(h==="about")v.innerHTML="<h1>Chào bạn, mình là Phạm Lê Duy</h1><p>Mình hiện tại đang là sinh viên của Trường Đại học Công nghệ (UET), ĐHQGHN. Trang Blog này được lập lên để mình có thể chia sẻ những câu chuyện cuộc sống hàng ngày của mình, là nơi lưu giữ những kỷ niệm sắp tới trong suốt hành trình của mình. Xin cảm ơn bạn đã ghé thăm!</p>";
+else if(h==="album")album();
+else v.innerHTML="<h1>Bài viết mới</h1>"+featCard()+posts.map(q=>`<article><h2><a href="#${esc(q.id)}">${esc(q.t)}</a></h2><small>${esc(q.tag)}</small></article>`).join("");
+const cur=h==="about"||h==="album"?h:"home";
+document.querySelectorAll(".bar a").forEach(a=>a.hash==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+}
+const box=document.getElementById("q"),sb=document.getElementById("sb"),sw=document.getElementById("sw");
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
+function find(){
+const k=norm(box.value.trim());if(!k){show();return}
+const r=posts.filter(p=>norm([p.t,p.tag,...textOnly(p.x)].join(" ")).includes(k));
+const f=norm(FEAT.t+" "+textOnly(FEAT_BODY).join(" ")).includes(k)?featCard():"";
+v.innerHTML="<h1>Kết quả</h1>"+f+(r.map(q=>`<article><h2><a href="#${esc(q.id)}">${esc(q.t)}</a></h2><small>${esc(q.tag)}</small></article>`).join("")||(f?"":"<p>Không tìm thấy bài nào. Thử từ khóa khác.</p>"));
+}
+box.addEventListener("input",find);
+sb.addEventListener("click",()=>{sw.hidden=!sw.hidden;sb.setAttribute("aria-expanded",!sw.hidden);if(sw.hidden){box.value="";show()}else box.focus()});
+function close(){box.value="";sw.hidden=true;sb.setAttribute("aria-expanded","false")}
+v.addEventListener("click",e=>{const a=e.target.closest("a");if(a){close();if(a.hash===location.hash)show()}});
+document.querySelector(".bar").addEventListener("click",e=>{const a=e.target.closest("a");if(a){close();if(a.hash===location.hash||!location.hash)show()}});
+document.getElementById("back").addEventListener("click",()=>{close();show();sb.focus()});
+const dlg=document.getElementById("dlg"),mf=document.getElementById("mf"),st=document.getElementById("st"),smile=document.getElementById("smile");
+const home=()=>{smile.hidden=false};
+addEventListener("hashchange",home);home();
+smile.onclick=()=>{st.textContent="";dlg.showModal()};
+document.getElementById("x").onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
+// ====== WEB3FORMS: dán Access Key (nhận qua email) vào giữa hai dấu ngoặc kép ======
+const W3F_KEY="df9e11d7-c2ef-44e4-b0cf-7cc6a9baa61a";
+mf.onsubmit=async e=>{e.preventDefault();
+if(!W3F_KEY){st.textContent="Chưa gửi được: trang chưa nối nơi nhận tin nhắn.";return}
+const f=new FormData(mf);
+if(f.get("web")){mf.reset();st.textContent="Đã gửi lời nhắn.";return}
+let last=0;try{last=+localStorage.getItem("lastmsg")||0}catch{}
+if(Date.now()-last<30000){st.textContent="Bạn gửi hơi nhanh, đợi một chút nhé.";return}
+const btn=mf.querySelector(".send");btn.disabled=true;st.textContent="Đang gửi...";
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"Lời nhắn mới từ blog của Duy",from_name:"Blog của Duy",name:f.get("ten").trim(),message:f.get("loinhan").trim()})});
+const d=await r.json();if(!r.ok||!d.success)throw 0;
+try{localStorage.setItem("lastmsg",Date.now())}catch{}
+mf.reset();st.textContent="";
+btn.classList.add("ok");btn.innerHTML="<span>Đã nhận!</span>";
+setTimeout(()=>{btn.classList.remove("ok");btn.innerHTML="<span>Gửi</span>";btn.disabled=false},3000);return}
+catch{st.textContent="Gửi không thành công. Bạn thử lại sau."}
+btn.disabled=false};
+function slide(){const a=document.querySelector(".bar a[aria-current]"),p=document.getElementById("pill");if(!a)return;p.style.width=a.offsetWidth+"px";p.style.transform="translateX("+a.offsetLeft+"px)"}
+addEventListener("hashchange",()=>{show();slide()});addEventListener("resize",slide);show();slide();
+loadData().then(()=>{if(location.hash!=="#admin"){show();slide()}});
+document.fonts.ready.then(()=>{slide();requestAnimationFrame(()=>document.getElementById("pill").classList.add("go"))});
+</script>
+</body>
+</html>
