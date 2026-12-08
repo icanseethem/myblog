@@ -19,7 +19,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:6px;pa
 article h2{margin:0;font-size:1.15rem}small{color:var(--muted)}
 .wrap{padding-bottom:110px}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 6px 20px #0006;white-space:nowrap}
-.bar a{color:#0f3d8c;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.bar a{color:#0f3d8c;text-decoration:none;display:grid;place-items:center;width:46px;height:40px;border-radius:999px}.bar a svg{display:block}
 .bar a{position:relative;transition:color .35s}
 .bar a[aria-current]{color:#fff}
 #pill{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#0f3d8c}
@@ -150,7 +150,7 @@ nav #sb{position:absolute;top:0;right:0;margin:0}
 <label for="nm">Tên</label><input id="nm" name="ten" required maxlength="60">
 <label for="ms">Lời nhắn</label><textarea id="ms" name="loinhan" rows="3" required maxlength="500"></textarea>
 <div class="hp" aria-hidden="true"><input name="web" tabindex="-1" autocomplete="off"></div><button class="send"><span>Gửi</span></button><p id="st" role="status"></p></form></dialog>
-<div class="bar"><span id="pill" aria-hidden="true"></span><a href="#home">Trang chủ</a><a href="#about">Giới thiệu</a><a href="#album">Album</a></div>
+<div class="bar"><span id="pill" aria-hidden="true"></span><a href="#home" aria-label="Trang chủ" title="Trang chủ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></a><a href="#about" aria-label="Giới thiệu" title="Giới thiệu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.2 3.4-7 7.5-7s7.500 2.800 7.500 7"/></svg></a><a href="#album" aria-label="Album" title="Album"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.500" width="16" height="17" rx="2"/><path d="M8 3.500v17"/><circle cx="14" cy="10" r="2"/><path d="m10.500 17 3-3 3 3"/></svg></a><a href="#game" aria-label="Trò chơi" title="Trò chơi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4"/><circle cx="15.500" cy="11.500" r=".6"/><circle cx="17.500" cy="13.500" r=".6"/></svg></a></div>
 <audio id="bgm" preload="none" loop src="media/nhac-mot-thoi.mp3"></audio>
 <script>const VIDS={"1": {"src": "media/video-1.mp4", "poster": "media/poster-1.jpg"}, "2": {"src": "media/video-2.mp4", "poster": "media/poster-2.jpg"}, "3": {"src": "media/video-3.mp4", "poster": "media/poster-3.jpg"}, "4": {"src": "media/video-4.mp4", "poster": "media/poster-4.jpg"}};const IMGS={"1": "media/anh-minh-chau.jpg", "2": "media/anh-can-phong.jpg"};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
@@ -442,8 +442,9 @@ else if(h===FEAT.id){v.innerHTML=`<div class="story"><div class="ptitle">${backB
 else if(h==="admin")admin();
 else if(h==="about")v.innerHTML="<h1>Chào bạn, mình là Phạm Lê Duy</h1><p>Mình hiện tại đang là sinh viên của Trường Đại học Công nghệ (UET), ĐHQGHN. Trang Blog này được lập lên để mình có thể chia sẻ những câu chuyện cuộc sống hàng ngày của mình, là nơi lưu giữ những kỷ niệm sắp tới trong suốt hành trình của mình. Xin cảm ơn bạn đã ghé thăm!</p>";
 else if(h==="album")album();
+else if(h==="game")v.innerHTML='<iframe src="game.html" title="Trò chơi chạy 3 làn" allow="fullscreen" style="display:block;width:100%;height:calc(100svh - 190px);min-height:480px;border:0;border-radius:12px;background:#0a2a63"></iframe>';
 else v.innerHTML="<h1>Bài viết mới</h1>"+featCard()+posts.map(q=>`<article><h2><a href="#${esc(q.id)}">${esc(q.t)}</a></h2><small>${esc(q.tag)}</small></article>`).join("");
-const cur=h==="about"||h==="album"?h:"home";
+const cur=h==="about"||h==="album"||h==="game"?h:"home";
 document.querySelectorAll(".bar a").forEach(a=>a.hash==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 }
 const box=document.getElementById("q"),sb=document.getElementById("sb"),sw=document.getElementById("sw");
@@ -490,3 +491,4 @@ document.fonts.ready.then(()=>{slide();requestAnimationFrame(()=>document.getEle
 </script>
 </body>
 </html>
+
